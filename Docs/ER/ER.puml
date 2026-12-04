@@ -1,0 +1,49 @@
+@startuml
+@startuml
+skinparam linetype ortho
+hide circle
+
+entity "USER" as user {
+  * username : VARCHAR <<PK>>
+  --
+  password : VARCHAR
+}
+
+entity "FRIDGE" as fridge {
+  * id : INT <<PK>>
+  --
+  name : VARCHAR
+}
+
+entity "FRIDGE_ITEMS" as fridge_items {
+  * id : INT <<PK>>
+  --
+  # fridge_id : INT <<FK>>
+  name : VARCHAR
+  expires_at : DATETIME
+}
+
+entity "NOTIFICATION" as notification {
+  * id_notification : INT <<PK>>
+  --
+  # from_user : VARCHAR <<FK>>
+  # fridge_id : INT <<FK>>
+  is_read : BOOLEAN
+  message : TEXT
+}
+
+entity "USER_FRIDGE" as user_fridge {
+  * # username : VARCHAR <<FK>>
+  * # id_fridge : INT <<FK>>
+}
+
+' Relazioni
+user ||..o{ user_fridge
+fridge ||..o{ user_fridge
+
+fridge ||--o{ fridge_items : "contains"
+user ||--o{ notification : "sends"
+fridge ||--o{ notification : "triggers"
+
+@enduml
+@enduml

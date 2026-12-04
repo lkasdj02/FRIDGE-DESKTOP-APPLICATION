@@ -1,0 +1,369 @@
+@startuml
+package Model #79effc {
+
+  class User {
+    - {field} username : String
+    + {method} User(_username : String)
+    + {method} getUsername() : String
+  }
+
+  interface UserRepository {
+  + {method} addUser(_user : User, _password : String) : void
+    + {method} removeUser(_user : User) : void
+    + {method} updateUser(_user : User, _password : String) : void
+    + {method} getUser(_username : String) : User
+  }
+
+  class DatabaseUserRepository {
+    + {method} addUser(_user : User, _password : String) : void
+    + {method} removeUser(_user : User) : void
+    + {method} updateUser(_user : User, _password : String) : void
+    + {method} getUser(_username : String) : User
+  }
+
+  UserRepository -> User
+  UserRepository <|.. DatabaseUserRepository
+  
+
+  class Notification {
+    - {field} notificationId : Integer
+    - {field} username : String
+    - {field} fridgeId : Integer
+    - {field} message : String
+    - {field} isRead : boolean
+    + {method} Notification(_notificationId : Integer, _username : String, _fridgeId : Integer, _message : String, _isRead : boolean)
+    + {method} markAsRead() : void
+  }
+
+  interface NotificationRepository {
+    + {method} addNotification(_notification : Notification) : Notification
+    + {method} deleteNotification(_notificationId : Integer) : void
+    + {method} markAsRead(_notificationId : Integer) : void
+    + {method} getAllNotificationsForFridge(_fridgeId : Integer) : readonly List<Notification>
+    + {method} getNotification(_notificationId : Integer) : Notification
+  }
+
+  class DatabaseNotificationRepository {
+    + {method} addNotification(_notification : Notification) : Notification
+    + {method} deleteNotification(_notificationId : Integer) : void
+    + {method} markAsRead(_notificationId : Integer) : void
+    + {method} getAllNotificationsForFridge(_fridgeId : Integer) : readonly List<Notification>
+  }
+
+  
+  NotificationRepository . Notification
+  NotificationRepository <|.. DatabaseNotificationRepository
+
+  interface FridgeRepository {
+    + {method} addFridge(_fridge : Fridge) : void 
+    + {method} removeFridge(_fridge : Fridge) : void 
+    + {method} getFridgeById(_id : Integer) : Fridge 
+  }
+
+  class DataBaseFridgeRepository {
+    + {method} addFridge(_fridge : Fridge) : void 
+    + {method} removeFridge(_fridge : Fridge) : void 
+    + {method} getFridgeById(_id : Integer) : Fridge
+  }
+
+  interface FridgeItemRepository {
+    + {method} insertItemIntoFridge(_fridge : Fridge, _fridgeItem : FridgeItem) : void
+    + {method} deleteItemFromFridge(_fridge : Fridge, _fridgeItem : FridgeItem) : void
+    + {method} getAllItemsForFridge(_id : Integer) : readonly List<readonly FridgeItems>
+  }
+
+  class DataBaseFridgeItemRepository {
+    + {method} insertItemIntoFridge(_fridge : Fridge, _fridgeItem : FridgeItem) : void
+    + {method} deleteItemFromFridge(_fridge : Fridge, _fridgeItem : FridgeItem) : void
+    + {method} getAllItemsForFridge(_id : Integer) : readonly List<readonly FridgeItem>
+  }
+
+  class FridgeItem {
+    - {field} id : Integer
+    - {field} name : String
+    - {field} expiresAt : DateTime
+    + {method} getName() : String
+    + {method} getExpiresAt() : DateTime
+  }
+
+  class Fridge {
+    - {field} id : Integer
+    - {field} name : String
+    + {method} Fridge(_id : Integer, _name : String)
+    + {method} getId() : Integer
+    + {method} getName() : String
+  }
+
+  FridgeRepository <|.. DataBaseFridgeRepository
+  FridgeItemRepository <|.. DataBaseFridgeItemRepository
+  FridgeRepository --> Fridge
+  FridgeItemRepository --> FridgeItem
+
+  interface UserFridgeRepository {
+    + {method} addFridgeToUser(_user : User, _fridge : Fridge) : void
+    + {method} removeFridgeFromUser(_user : User, _fridge : Fridge) : void
+    + {method} getAllUserFridges(_user : User) : readonly List<readonly Fridge>
+  }
+
+  class DatabaseUserFridgeRepository {
+    + {method} DatabaseUserFridgeRepository()
+    + {method} addFridgeToUser(_user : User, _fridge : Fridge) : void
+    + {method} removeFridgeFromUser(_user : User, _fridge : Fridge) : void
+    + {method} getAllUserFridges(_user : User) : readonly List<readonly Fridge>
+  }
+
+  DatabaseUserFridgeRepository .|> UserFridgeRepository
+  DatabaseUserFridgeRepository -> User
+  DatabaseUserFridgeRepository -> Fridge
+}
+
+package Services #f5f752 {
+
+  interface UserAuthenticationService {
+    + {method} signUp(_user : User, _password : String) : User
+    + {method} signIn(_user : User, _password : String) : User
+  }
+
+  class StandardAuthenticationService {
+    - {field} userRepository : UserRepository
+    - {field} passwordHasher : PasswordHasher
+    + {method} StandardAuthenticationService(_userRepository : UserRepository, _passwordHasher : PasswordHasher)
+    + {method} signUp(_user : User, _password : String) : User
+    + {method} signIn(_user : User, _password : String) : User
+  }
+
+  
+  UserAuthenticationService <|. StandardAuthenticationService
+  StandardAuthenticationService -> UserRepository
+  StandardAuthenticationService -> PasswordHasher
+  UserAuthenticationService -> User
+
+  class UserService {
+    - {field} userRepository : UserRepository
+    - {field} passwordHasher : PasswordHasher
+    - {field} passwordValidityChecker : PasswordValidityChecker
+    + {method} UserService(_userRepository : UserRepository, _passwordHasher : PasswordHasher, _passwordValidityChecker : PasswordValidityChecker)
+    + {method} updateUserPassword(_user : User, _password : String) : User
+    + {method} deleteUser(_user : User, _password : String) : User
+    + {method} getAllUsersWithUsernameLike(_substring : String) : readonly List<readonly User>
+  }
+
+  UserService -> User
+  UserService -> UserRepository
+  UserService -> PasswordHasher
+  UserService -> PasswordValidityChecker
+
+  interface PasswordHasher {
+    + {method} hash(_plainPassword : String) : String
+  }
+
+  class SHAPasswordHasher {
+    + {method} hash(_plainPassword : String) : String
+  }
+
+  SHAPasswordHasher .|> PasswordHasher
+
+  interface PasswordValidityChecker {
+    + {method} checkValidity(_plainPassword : String) : boolean
+  }
+
+  class StandardPasswordValidityChecker {
+    + {method} checkValidty(_plainPassword : String) : boolean
+  }
+
+  StandardPasswordValidityChecker .|> PasswordValidityChecker
+
+  class NotificationService {
+    - {field} notificationRepository : NotificationRepository
+    + {method} NotificationService(_notificationRepository : NotificationRepository)
+    + {method} addNotification(_notification : Notification) : Notification
+    + {method} deleteNotification(_notificationId : Integer) : void
+    + {method} markAsRead(_notificationId : Integer) : void
+    + {method} getAllNotificationsForFridge(_fridgeId : Integer) : readonly List<Notification>
+    + {method} getNotification(_notificationId : Integer) : Notification
+  }
+
+  NotificationService -> NotificationRepository
+  NotificationService -> Notification
+
+  class FridgeService {
+    - {field} _eventBus : IBus
+    - {field} _fridgeRepository : FridgeRepository
+    - {field} _fridgeItemRepository : FridgeItemRepository
+    + {method} FridgeService(_eventBus : IBus, _fridgeRepository : FridgeRepository, _fridgeItemRepository : FridgeItemRepository)
+    + {method} addFridge(_fridge : Fridge) : readonly Fridge
+    + {method} removeFridge(_fridge : Fridge) : readonly Fridge
+    + {method} getFridge(_fridge : Fridge) : readonly Fridge
+    + {method} getAllFridgeItems(_fridge: Fridge) : readonly List<readonly FridgeItem>
+    + {method} getAllFridgeItemsSortedBy(_fridge: Fridge, _comparer : IComparer) : readonly List<readonly FridgeItem>
+    + {method} getAllFridgeItemsReadyToExpire(_fridge: Fridge) : readonly List<readonly FridgeItem>
+    + {method} insertItemIntoFridge(_fridge : Fridge, item : FridgeItem) : void
+    + {method} removeItemFromFridge(_fridge : Fridge, item : FridgeItem) : void 
+  } 
+
+  FridgeService -> FridgeItemRepository
+  FridgeService -> FridgeRepository
+
+  class UserFridgeManagerService {
+    - {field} eventBus : IBus
+    - {field} UserFridgeRepository : UserFridgeRepository
+    + {method} UserFridgeManagerService(_eventBus : IBus, _UserFridgeRepository : UserFridgeRepository)
+    + {method} addFridgeToUser(_user : User, _fridge : Fridge) : void
+    + {method} removeFridgeFromUser(_user : User, _fridge : Fridge) : void
+    + {method} getAllUserFridges(_user : User) : readonly List<readonly Fridge>
+  }
+
+  UserFridgeManagerService -> UserFridgeRepository
+  
+}
+
+package eventbus #fc79a5 {
+  interface IEvent {
+    + {method} occuredAt() : Instant
+  }
+
+  class MainFridgeViewSwitchToSubview {
+    - {field} panelName : String
+    + {method} MainFridgeViewSwitchToSubview(_panelName : String)
+    + {method} getPanelName() : String
+  }
+
+  class ItemAddedToFridgeEvent {
+    - {field} fridgeId : Integer
+    - {field} item : readonly FridgeItem
+    + {method} ItemAddedToFridgeEvent(_fridgeId : Integer, _item : readonly FridgeItem)
+    + {method} getFridgeId() : Integer
+    + {method} getFridgeItem() : readonly FridgeItem
+  }
+
+  class ItemRemovedFromFridgeEvent {
+    - {field} fridgeId : Integer
+    - {field} item : readonly FridgeItem
+    + {method} ItemRemovedFromFridgeEvent(_fridgeId : Integer, _item : readonly FridgeItem)
+    + {method} getFridgeId() : Integer
+    + {method} getFridgeItem() : readonly FridgeItem
+  }
+
+  class UserLoggedInEvent {
+    - {field} user : User
+    + {method} UserLoggedInEvent(_user : User)
+    + {method} getUser() : User
+  }
+
+  class SelectedFridgeEvent {
+    - {field} fridge : readonly Fridge
+    + {method} SelectedFridgeEvent(fridge : readonly Fridge)
+    + {method} getFridge() : readonly Fridge
+  }
+
+  interface ISubscriber<T extends IEvent> {
+    + {method} HandleEvent(event : T)
+  }
+
+  interface IBus {
+    + {method} addSubscriber(ISubscriber<? super E> subscriber, eventType : Class<E>) E extends IEvent
+    + {method} removeSubscriber(ISubscriber<? super E> subscriber, eventType : Class<E>) E extends IEvent
+    + {method} publish(event : IEvent)
+  }
+
+  class ConcreteBus {
+    - {field} subscribers : Map<class<?>, List<ISubscriber<?>> ? extends Event
+    + {method} ConcreteBus(Map<class<?>, List<ISubscriber<?>> ? extends Event)
+    + {method} addSubscriber(ISubscriber<? super E> subscriber, eventType : Class<E>) E extends IEvent
+    + {method} removeSubscriber(ISubscriber<? super E> subscriber, eventType : Class<E>) E extends IEvent
+    + {method} publish(event : IEvent)
+  }
+
+  ' Relationships
+  IEvent <|.. MainFridgeViewSwitchToSubview
+  IEvent <|.. SelectedFridgeEvent
+  IEvent <|.. UserLoggedInEvent
+  IEvent <|.. ItemAddedToFridgeEvent
+  IEvent <|.. ItemRemovedFromFridgeEvent
+  IEvent <|. ISubscriber
+  IBus <|. ConcreteBus
+}
+
+package Controllers #66fa73 {
+
+  class NotificationController {
+    - {field} notificationService : NotificationService
+    - {field} notificationView : NotificationView
+    - {field} eventBus : IBus
+    - {field} fridge : readonly Fridge
+    + {method} notificationController(_notificationView : NotificationView, _notificationRepository : NotificationService, eventBus : IBus)
+    - {method} setFridge(_fridge : Fridge) : void
+    - {method} handleItemAddedToFridgeEvent(_event : ItemAddedToFridgeEvent) : void
+    - {method} handleItemRemoveFromFridgeEvent(_event : ItemRemovedFromFridgeEvent) : void
+  }
+
+  class UserFridgesController {
+    - {field} userFridgesSubview : UserFridgesView
+    - {field} fridgeService : FridgeService
+    - {field} fridgeUserManager : UserFridgeManagerService
+    - {field} user : User
+    - {field} eventBus : IBus
+    - {method} getAllFridges() : readonly List<readonly Fridge>
+    - {method} setUser(_user : User) : void
+    + {method} UserFridgesController(_ userFridgesSubview : UserFridgesView, _fridgeService : FridgeService, _fridgeUserManager : UserFridgeManagerService, _eventBus : IBus)
+    + {method} addFridge() : void
+    + {method} removeFridge() : void
+    + {method} selectFridge() : void
+  }
+
+}
+
+package Views #ff7aff {
+  class NotificationView {
+    + {method} NotificationView()
+    + {method} renderListOfNotifications(_notifications : readonly List<readonly Notification>)
+  }
+
+  class MainFridgeView {
+    - {field} userFridgesSubview : UserFridgesView
+    - {field} fridgeItemsSubview : FridgeItemsView
+    - {field} mainPanel : JPanel
+    - {field} cardLayout : CardLayout
+    - {field} cardContainer : JPanel
+    - {field} eventBus : IBus
+    + {method} MainFridgeView(_userFridgesSubview : UserFridgesView, _fridgeItemsSubview : FridgeItemsView, _eventBus : IBus)
+  }
+
+  class UserFridgeItemView {
+    - {field} fridge : readonly Fridge
+    + {method} UserFridgesItemView(fridge : readonly Fridge, _eventBus : IBus)
+    + {method} displayFridgeItem() : void
+    + {method} emitSelectedFridgeEvent() : void
+    + {method} emitMainViewSwitchToSubviewEvent() : void
+  }
+
+  class UserFridgesView {
+    + {method} UserFridgesView()
+    + {method} displayFridgeList(_fridges : readonly List<readonly Fridge>)
+  }
+
+  class FridgeItemsView {
+    - {field} fridge : readonly Fridge
+    + {method} FridgeItemsView(_fridge : Fridge, _eventBus : IBus)
+    + {method} setFridge(_fridge : Fridge) : void
+    + {method} displayFridgeItems(_fridgeItems : readonly List<readonly FridgeItems>)
+    + {method} emitMainViewSwitchToSubviewEvent() : void
+  }
+
+  UserFridgesView <-- MainFridgeView
+  FridgeItemsView <-- MainFridgeView
+  UserFridgesView .> UserFridgeItemView
+
+}
+
+' INTER PACKAGE RELATIONSHIPS
+UserFridgesController -> UserFridgesView
+UserFridgesController -> FridgeService
+UserFridgesController -> UserFridgeManagerService
+UserFridgesController -> User
+FridgeService --> IBus
+UserFridgeManagerService --> IBus
+NotificationController --> IBus
+NotificationController --> NotificationView
+NotificationController --> NotificationService
+@enduml
