@@ -1,0 +1,49 @@
+AZIONI 
+Un utente fa un qualcosa all'interno del sistema.
+
+1. Aggiunta elemento.
+2. Rimozione elemento dal frigo.
+3. Invito di un utente al frigo.
+
+Il sistema fa qualcosa ad un frigo (In futuro)
+
+1. Controllo di scadenze principalmente.
+
+
+Tutte queste, sono azioni legate ad un frigo.
+
+Sappiamo che un frigo è, oltre che ad
+Un insieme di elementi, un entità alla quale gli utenti si possono iscrivere.
+
+Di conseguenza, è anche una sorta di raggruppamento di utenti.
+
+Prendiamo un utente autenticato u0 che è iscritto al frigo F.
+Al frigo F non è iscritto solo U, ma un insieme più ampio di utenti.
+In pratica u0, u1 ... uN sono gli utenti iscritti al frigo N.
+In quanto utenti autenticati, possono eseguire qualsiasi operazione sul frigo.
+
+Quando un utente u_i fa un qualcosa ad un frigo, tutti gli utenti iscritti a quel frigo
+Vengono notificati.
+
+Di conseguenza, per costruire una notifica che avverte un utente
+di un'azione eseguita da un altro utente in un frigo,
+si prende come utente di destinazione l'utente/i contenuto/i nella tabella USER_FRIDGE
+al quale/ai quali è destinata quella notifica.
+
+Per fare questo abbiamo bisogno anche di un servizio.
+
+Chiamiamolo FridgeUsersService.
+
+Un FridgeUsersService è un qualcosa che si occupa di Estrarre gli utenti iscritti ad un frigo.
+
+Ottenuta questa lista di utenti, si possono costruire tutte le notifiche da inviare.
+
+Il concetto fondamentale è che queste notifiche riguardano fondamentalmente tutto
+Quello che succede ai frigoriferi.
+
+Di conseguenza il concetto di frigo è importante e, per le notifiche, ruota tutto su quello.
+Una notifica in quanto tale, però, è un'entità, la cui unica responsabilità è quella di portare
+Un messaggio, da un utente ad un altro e che può essere marcata come letta.
+
+Di conseguenza non deve contenere informazioni ulteriori.
+Deve essere semplicemente la portatrice di un messaggio.

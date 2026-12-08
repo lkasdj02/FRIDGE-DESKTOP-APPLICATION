@@ -1,5 +1,5 @@
 @startuml
-@startuml
+
 skinparam linetype ortho
 hide circle
 
@@ -7,6 +7,11 @@ entity "USER" as user {
   * username : VARCHAR <<PK>>
   --
   password : VARCHAR
+}
+
+entity "INVITE_TO_FRIDGE" as invite_to_fridge {
+  * username : VARCHAR <<FK>>
+  * fridge : INT <<FK>>
 }
 
 entity "FRIDGE" as fridge {
@@ -27,7 +32,7 @@ entity "NOTIFICATION" as notification {
   * id_notification : INT <<PK>>
   --
   # from_user : VARCHAR <<FK>>
-  # fridge_id : INT <<FK>>
+  # to_user : VARCHAR <<FK>>
   is_read : BOOLEAN
   message : TEXT
 }
@@ -42,8 +47,9 @@ user ||..o{ user_fridge
 fridge ||..o{ user_fridge
 
 fridge ||--o{ fridge_items : "contains"
+fridge ||--o{ invite_to_fridge : "has"
 user ||--o{ notification : "sends"
+user ||--o{ invite_to_fridge : "sends"
 fridge ||--o{ notification : "triggers"
 
-@enduml
 @enduml

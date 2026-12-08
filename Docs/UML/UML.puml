@@ -1,6 +1,13 @@
 @startuml
 package Model #79effc {
 
+
+  class SessionState {
+    - {field} user : User
+    + {method} SessionState(_user : User)
+    + {method} getUser() : User
+  }
+
   class User {
     - {field} username : String
     + {method} User(_username : String)
@@ -24,15 +31,24 @@ package Model #79effc {
   UserRepository -> User
   UserRepository <|.. DatabaseUserRepository
   
+  interface INotification {
+    + {method} markAsRead() : void
+    + {method} getSender() : User
+    + {method} getReceiver() : User
+    + {method} getMessage() : String
+  }
 
   class Notification {
     - {field} notificationId : Integer
-    - {field} username : String
-    - {field} fridgeId : Integer
+    - {field} sender : User
+    - {field} receiver : User
     - {field} message : String
     - {field} isRead : boolean
-    + {method} Notification(_notificationId : Integer, _username : String, _fridgeId : Integer, _message : String, _isRead : boolean)
+    + {method} Notification(_notificationId : Integer, _sender : User, _receiver : User, _message : String, _isRead : boolean)
     + {method} markAsRead() : void
+    + {method} getSender() : User
+    + {method} getReceiver() : User
+    + {method} getMessage() : String
   }
 
   interface NotificationRepository {
@@ -50,8 +66,9 @@ package Model #79effc {
     + {method} getAllNotificationsForFridge(_fridgeId : Integer) : readonly List<Notification>
   }
 
-  
-  NotificationRepository . Notification
+  INotification . User
+  INotification <|.. Notification
+  NotificationRepository . INotification
   NotificationRepository <|.. DatabaseNotificationRepository
 
   interface FridgeRepository {
@@ -290,9 +307,9 @@ package Controllers #66fa73 {
     - {field} notificationService : NotificationService
     - {field} notificationView : NotificationView
     - {field} eventBus : IBus
-    - {field} fridge : readonly Fridge
-    + {method} notificationController(_notificationView : NotificationView, _notificationRepository : NotificationService, eventBus : IBus)
-    - {method} setFridge(_fridge : Fridge) : void
+    - {field} sessionState : SessionState
+    + {method} notificationController(_notificationView : NotificationView, _notificationRepository : NotificationService, eventBus : IBus, _sessionState : SessionState)
+    - {method} setSessionState(_sessionState : SessionState) : void
     - {method} handleItemAddedToFridgeEvent(_event : ItemAddedToFridgeEvent) : void
     - {method} handleItemRemoveFromFridgeEvent(_event : ItemRemovedFromFridgeEvent) : void
   }
@@ -301,15 +318,18 @@ package Controllers #66fa73 {
     - {field} userFridgesSubview : UserFridgesView
     - {field} fridgeService : FridgeService
     - {field} fridgeUserManager : UserFridgeManagerService
-    - {field} user : User
+    - {field} sessionState : SessionState
     - {field} eventBus : IBus
     - {method} getAllFridges() : readonly List<readonly Fridge>
     - {method} setUser(_user : User) : void
     + {method} UserFridgesController(_ userFridgesSubview : UserFridgesView, _fridgeService : FridgeService, _fridgeUserManager : UserFridgeManagerService, _eventBus : IBus)
+    + {method} setSessionState(_sessionState : SessionState) : void
     + {method} addFridge() : void
     + {method} removeFridge() : void
     + {method} selectFridge() : void
   }
+
+
 
 }
 
@@ -357,13 +377,25 @@ package Views #ff7aff {
 }
 
 ' INTER PACKAGE RELATIONSHIPS
+
+'CONTROLLERS'
+' UserFridgesController '
+UserFridgesController -> SessionState
 UserFridgesController -> UserFridgesView
 UserFridgesController -> FridgeService
 UserFridgesController -> UserFridgeManagerService
 UserFridgesController -> User
-FridgeService --> IBus
-UserFridgeManagerService --> IBus
+
+' NotificationController '
 NotificationController --> IBus
 NotificationController --> NotificationView
 NotificationController --> NotificationService
+NotificationController --> SessionState
+
+'SERVICES'
+'FridgeService'
+FridgeService --> IBus
+
+'UserFridgeManagerService'
+UserFridgeManagerService --> IBus
 @enduml
