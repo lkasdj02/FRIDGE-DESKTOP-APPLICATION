@@ -10,22 +10,24 @@ package Model #79effc {
 
   class User {
     - {field} username : String
-    + {method} User(_username : String)
+    - {field} passwordHash : String
+    + {method} User(_username : String, _passwordHash : String)
     + {method} getUsername() : String
+    + {method} getPasswordHash() : String
   }
 
   interface UserRepository {
-  + {method} addUser(_user : User, _password : String) : void
+    + {method} addUser(_user : User) : void
     + {method} removeUser(_user : User) : void
-    + {method} updateUser(_user : User, _password : String) : void
-    + {method} getUser(_username : String) : User
+    + {method} updateUser(_user : User) : void
+    + {method} getUser(_user : User) : User
   }
 
   class DatabaseUserRepository {
-    + {method} addUser(_user : User, _password : String) : void
+    + {method} addUser(_user : User) : void
     + {method} removeUser(_user : User) : void
-    + {method} updateUser(_user : User, _password : String) : void
-    + {method} getUser(_username : String) : User
+    + {method} updateUser(_user : User) : void
+    + {method} getUser(_user : User) : User
   }
 
   UserRepository -> User
@@ -239,10 +241,12 @@ package eventbus #fc79a5 {
     + {method} occuredAt() : Instant
   }
 
-  class MainFridgeViewSwitchToSubview {
-    - {field} panelName : String
-    + {method} MainFridgeViewSwitchToSubview(_panelName : String)
-    + {method} getPanelName() : String
+  package UIEvents #eb598a {
+    class MainFridgeViewSwitchToSubview {
+      - {field} panelName : String
+      + {method} MainFridgeViewSwitchToSubview(_panelName : String)
+      + {method} getPanelName() : String
+    }
   }
 
   class ItemAddedToFridgeEvent {
@@ -303,6 +307,15 @@ package eventbus #fc79a5 {
 
 package Controllers #66fa73 {
 
+  class AuthenticationController {
+    - {field} sessionState : SessionState
+    - {field} userService : UserService
+    - {method} setSessionState()
+    + {method} AuthenticationController(_userService : UserService, _sessionState : SessionState)
+    + {method} login() : void
+    + {method} signup() : void 
+  }
+
   class NotificationController {
     - {field} notificationService : NotificationService
     - {field} notificationView : NotificationView
@@ -328,12 +341,28 @@ package Controllers #66fa73 {
     + {method} removeFridge() : void
     + {method} selectFridge() : void
   }
-
-
-
 }
 
 package Views #ff7aff {
+
+  class LoginView {
+    + {method} LoginView()
+    + {method} renderLoginError(_error : String)
+  }
+
+  class UserMainView {
+    - {field} updateUserView : UpdateUserView
+    + {method} LoginView(_updateUserView : UpdateUserView)
+    + {method} renderLoginError(_error : String)
+  }
+
+  class UpdateUserView {
+    + {method} UpdateUserView()
+    + {method} renderUserInfo(_user : User)
+  }
+
+  UpdateUserView <- UserMainView
+
   class NotificationView {
     + {method} NotificationView()
     + {method} renderListOfNotifications(_notifications : readonly List<readonly Notification>)
