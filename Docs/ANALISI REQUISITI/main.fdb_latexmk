@@ -1,5 +1,5 @@
 # Fdb version 4
-["pdflatex"] 1796928753.48669 "/Users/leonardobasso/Documents/JAVADOCUMENTS/Projects/FRIDGE-DESKTOP-APPLICATION/Docs/ANALISI REQUISITI/main.tex" "main.pdf" "main" 1796928753.75197 0
+["pdflatex"] 1796929279.19958 "/Users/leonardobasso/Documents/JAVADOCUMENTS/Projects/FRIDGE-DESKTOP-APPLICATION/Docs/ANALISI REQUISITI/main.tex" "main.pdf" "main" 1796929279.48099 0
   "/Users/leonardobasso/Documents/JAVADOCUMENTS/Projects/FRIDGE-DESKTOP-APPLICATION/Docs/ANALISI REQUISITI/main.tex" 1796928375.71008 242 93c1006d332b728c07b4d102fa26b447 ""
   "/opt/homebrew/Cellar/texlive/20260301/share/texmf-dist/fonts/map/fontname/texfonts.map" 1772380719 3524 cb3e574dea2d1052e39280babc910dc8 ""
   "/opt/homebrew/Cellar/texlive/20260301/share/texmf-dist/fonts/map/pdftex/updmap/pdftex.map" 1772380719 5541360 f183aac233c4cd1e5ef882fcbe8e7096 ""
@@ -23,10 +23,10 @@
   "/opt/homebrew/Cellar/texlive/20260301/share/texmf-dist/tex/latex/tools/array.sty" 1772380719 15651 9d7c62df82cb29a555c00550babfe364 ""
   "/opt/homebrew/Cellar/texlive/20260301/share/texmf-dist/web2c/texmf.cnf" 1772380719 43633 14bbc273cebd985e64ab1a698333eaf9 ""
   "/opt/homebrew/Cellar/texlive/20260301/share/texmf-var/web2c/pdftex/pdflatex.fmt" 1772380719 3636958 d2062700e4b629ba1467c28603bfdc8d ""
-  "Chapters/DefinizioneUseCase.tex" 1796928753.30532 3051 5af26af989a26b2dd2806fa0c95bec4c ""
-  "main.aux" 1796928753.72997 1384 c01bf9dd77be3f8f792a01395258207e "pdflatex"
+  "Chapters/DefinizioneUseCase.tex" 1796929278.96555 3072 8def5d5ba3092e35d5e459edd2a6bbf1 ""
+  "main.aux" 1796929279.45737 1384 c01bf9dd77be3f8f792a01395258207e "pdflatex"
   "main.tex" 1796928375.71008 242 93c1006d332b728c07b4d102fa26b447 ""
-  "main.toc" 1796928753.73071 499 4bb8df8bb4e308be3adfe000f682596d "pdflatex"
+  "main.toc" 1796929279.45782 499 4bb8df8bb4e308be3adfe000f682596d "pdflatex"
   (generated)
   "main.aux"
   "main.log"
