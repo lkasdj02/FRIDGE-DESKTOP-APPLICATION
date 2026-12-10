@@ -1,7 +1,7 @@
 \section{Definizione casi d'uso dell'applicazione}\label{ch:definizione_use_case}
 
-\subsection{Utente non autenticato}\label{sub_sec:autente_non_autenticato}
-I casi d'uso per un autente non autenticato sono i seguenti:
+\subsection{Utente non autenticato}\label{sub_sec:utente_non_autenticato}
+I casi d'uso per un utente non autenticato sono i seguenti:
 
 \begin{center}
  \begin{tabular}{|c|c|} 
@@ -13,9 +13,11 @@ I casi d'uso per un autente non autenticato sono i seguenti:
 \end{tabular}
 \end{center}
 
-\subsection{Utente autenticato}\label{sub_sec:autente_autenticato}
+\subsection{Utente autenticato}\label{sub_sec:utente_autenticato}
 
 I casi d'uso per un utente autenticato sono i seguenti:
+
+\subsubsection{Autenticazione}\label{subsub_sec:uc_utente_autenticato_autenticazione}
 
 \begin{center}
  \begin{tabular}{|c|c|} 
@@ -32,3 +34,65 @@ I casi d'uso per un utente autenticato sono i seguenti:
  \hline
 \end{tabular}
 \end{center}
+
+\subsubsection{Frigorifero}\label{subsub_sec:uc_utente_autenticato_frigorifero}
+
+\begin{center}
+ \begin{tabular}{|m{1cm}|m{10cm}|} 
+ \hline
+ UC & Descrizione \\ 
+ \hline
+ UC6 & Posso aggiungere un frigo al sistema e, all'atto di creazione di un \break
+ frigo iscrivermi a quel frigo e visualizzarlo. \\
+ \hline
+ UC7 & Posso visualizzare la lista dei frigoriferi ai quali sono iscritto e selezionare un frigo nel quale operare. \\
+ \hline
+ UC8 & Posso aggiungere un elemento al frigo (nome elemento, data di scadenza)\\
+ \hline
+ UC9 & Posso rimuovere un elemento dal frigo. \\
+ \hline
+ UC10 & Posso visualizzare la lista di elementi di un frigo. \\
+ \hline
+ UC11 & Posso visualizzare la lista di elementi di un frigo che scadono tra un tot di tempo. \\
+ \hline
+\end{tabular}
+\end{center}
+
+\subsubsection{Inviti}\label{subsub_sec:uc_utente_autenticato_inviti}
+
+\begin{center}
+ \begin{tabular}{| m{1cm} | m{10cm} |} 
+ \hline
+ UC12 & Posso creare un invito ad un frigorifero e inviarlo ad un utente. \\ 
+ \hline
+ UC13 & Posso accettare un invito ad un frigorifero. \\ 
+ \hline
+ UC14 & Posso rifiutare un invito ad un frigorifero. \\ 
+ \hline
+ UC15 & Posso visualizzare la lista contenente inviti ad vari frigoriferi. \\ 
+ \hline
+\end{tabular}
+\end{center}
+
+\subsubsection{Notifiche}\label{subsub_sec:uc_utente_autenticato_notifiche}
+
+\begin{center}
+ \begin{tabular}{| m{1cm} | m{10cm} |} 
+ \hline
+ UC12 & Posso visualizzare la lista delle notifiche relative a tutti i frighi ai quali sono iscritto.
+ Le notifiche relative ai frigoriferi possono essere le seguenti:
+
+"Utente {id utente} ha inserito {elemento x} all'interno del frigo".
+"Utente: {id utente} si è iscritto al frigo".\\ 
+ \hline
+\end{tabular}
+\end{center}
+
+Sarebbe bello avere un sistema nel quale vi è un
+job che automaticamente invia delle notifiche; sarebbero quindi
+delle notifiche inviate dal sistema più che dall'utente.
+
+
+Delle notifiche di sistema per un utente specifico potrebbero essere:
+"Attenzione: elemento x in frigo y scadrà a breve."
+"Attenzione: elemento x in figo y è scaduto".
