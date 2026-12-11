@@ -1,7 +1,9 @@
-\contentsline {section}{\numberline {1}Definizione casi d'uso dell'applicazione}{2}{}%
-\contentsline {subsection}{\numberline {1.1}Utente non autenticato}{2}{}%
-\contentsline {subsection}{\numberline {1.2}Utente autenticato}{2}{}%
-\contentsline {subsubsection}{\numberline {1.2.1}Autenticazione}{2}{}%
-\contentsline {subsubsection}{\numberline {1.2.2}Frigorifero}{2}{}%
-\contentsline {subsubsection}{\numberline {1.2.3}Inviti}{3}{}%
-\contentsline {subsubsection}{\numberline {1.2.4}Notifiche}{3}{}%
+\contentsline {section}{\numberline {1}Definizione casi d'uso dell'applicazione}{2}{section.1}%
+\contentsline {subsection}{\numberline {1.1}Utente non autenticato}{2}{subsection.1.1}%
+\contentsline {subsection}{\numberline {1.2}Utente autenticato}{2}{subsection.1.2}%
+\contentsline {subsubsection}{\numberline {1.2.1}Autenticazione}{2}{subsubsection.1.2.1}%
+\contentsline {subsubsection}{\numberline {1.2.2}Frigorifero}{2}{subsubsection.1.2.2}%
+\contentsline {subsubsection}{\numberline {1.2.3}Inviti}{3}{subsubsection.1.2.3}%
+\contentsline {subsubsection}{\numberline {1.2.4}Notifiche}{3}{subsubsection.1.2.4}%
+\contentsline {section}{\numberline {2}Definizione requisiti funzionali}{4}{section.2}%
+\contentsline {subsection}{\numberline {2.1}Autenticazione}{4}{subsection.2.1}%
