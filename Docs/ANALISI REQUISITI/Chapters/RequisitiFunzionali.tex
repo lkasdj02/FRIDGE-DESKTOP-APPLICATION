@@ -2,9 +2,9 @@
 
 \subsection{Autenticazione}
 \begin{center}
- \begin{tabular}{|m{1cm}|m{10cm}|m{1cm}|} 
+ \begin{longtable}{|m{1cm}|m{10cm}|m{1cm}|} 
  \hline
- RF & Descrizione & UC \\ 
+ \textbf{RF} & \textbf{Descrizione} & \textbf{UC} \\ 
  \hline
  RF1 & L'utente deve poter vedere una videata con l'opzione di potersi registrare. & UC1 \\
  \hline
@@ -30,5 +30,25 @@
  RFn & L'utente deve poter accedere alla videata principale nel caso di autenticazione avvenuta con successo (username presente
  all'interno del sistema e password che rispetta i requisiti). & UC2 \\
  \hline
-\end{tabular}
+ RFn & L'utente, una volta autenticato, deve poter accedere ad una videata, contenuta nella videata principale,
+ riservata alle informazioni dell'utente. Questa contiene l'opzione di cambiare la password, l'opzione di disautenticarsi dal sistema e l'opzione
+ di eliminarsi come utente dal sistema. & UC3, UC4 \\
+ \hline
+ RFn & L'utente, una volta aperta la videata contenente le informazioni dell'utente, deve poter 
+ immettere la nuova password. & UC3 \\
+ \hline
+ RFn & L'utente deve poter visualizzare un errore nel caso di una password non corretta secondo i criteri di sicurezza. & UC3 \\
+ \hline
+ RFn & L'utente deve poter visualizzare un messaggio nel caso di una password cambiata con successo. & UC3 \\
+ \hline
+ RFn & L'utente deve poter visualizzare una videata in seguito alla selezione dell'opzione di de registrazione dal sistema, 
+ nella quale gli viene richiesto di immettere la sua password. & UC5 \\
+ \hline
+ RFn & L'utente deve poter visualizzare un messaggio di errore nel caso di password non corretta. & UC5 \\
+ \hline
+ RFn & L'utente deve poter visualizzare la videata principale nel caso di password inserita correttamente e quindi utente eliminato correttamente & UC5 \\
+ \hline
+ RFn & Il sistema, una volta che un utente si è eliminato, deve disiscriverlo da tutti i frigoriferi ai quali esra iscritto precedentemente. & UC5 \\
+ \hline
+\end{longtable}
 \end{center}
