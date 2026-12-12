@@ -1,5 +1,5 @@
 # Fdb version 4
-["pdflatex"] 1797013776.74163 "/Users/leonardobasso/Documents/JAVADOCUMENTS/Projects/FRIDGE-DESKTOP-APPLICATION/Docs/ANALISI REQUISITI/main.tex" "main.pdf" "main" 1797013777.121 0
+["pdflatex"] 1797079879.9541 "/Users/leonardobasso/Documents/JAVADOCUMENTS/Projects/FRIDGE-DESKTOP-APPLICATION/Docs/ANALISI REQUISITI/main.tex" "main.pdf" "main" 1797079880.35525 0
   "/Users/leonardobasso/Documents/JAVADOCUMENTS/Projects/FRIDGE-DESKTOP-APPLICATION/Docs/ANALISI REQUISITI/main.tex" 1797013514.82977 520 6babee3b3a0dfa788bcee2996867691e ""
   "/opt/homebrew/Cellar/texlive/20260301/share/texmf-dist/fonts/map/fontname/texfonts.map" 1772380719 3524 cb3e574dea2d1052e39280babc910dc8 ""
   "/opt/homebrew/Cellar/texlive/20260301/share/texmf-dist/fonts/map/pdftex/updmap/pdftex.map" 1772380719 5541360 f183aac233c4cd1e5ef882fcbe8e7096 ""
@@ -56,12 +56,12 @@
   "/opt/homebrew/Cellar/texlive/20260301/share/texmf-dist/tex/latex/url/url.sty" 1772380719 12796 8edb7d69a20b857904dd0ea757c14ec9 ""
   "/opt/homebrew/Cellar/texlive/20260301/share/texmf-dist/web2c/texmf.cnf" 1772380719 43633 14bbc273cebd985e64ab1a698333eaf9 ""
   "/opt/homebrew/Cellar/texlive/20260301/share/texmf-var/web2c/pdftex/pdflatex.fmt" 1772380719 3636958 d2062700e4b629ba1467c28603bfdc8d ""
-  "Chapters/DefinizioneUseCase.tex" 1797012119.61265 3110 722aa525b30436d97cbc6c2c22dc12c0 ""
+  "Chapters/DefinizioneUseCase.tex" 1797079879.78056 3361 08c8fdf7ab6f23b14ac6a170e9223384 ""
   "Chapters/RequisitiFunzionali.tex" 1797013776.55211 3045 ed9790bff660bb8b17a6304a97800519 ""
-  "main.aux" 1797013777.0887 2193 cab9611c9872efc43c000c2dd2349c0e "pdflatex"
-  "main.out" 1797013777.08941 1379 a9dfea6dbab5780fdb572fab8854f0fc "pdflatex"
+  "main.aux" 1797079880.32172 2193 cab9611c9872efc43c000c2dd2349c0e "pdflatex"
+  "main.out" 1797079880.32215 1379 a9dfea6dbab5780fdb572fab8854f0fc "pdflatex"
   "main.tex" 1797013514.82977 520 6babee3b3a0dfa788bcee2996867691e ""
-  "main.toc" 1797013777.08962 780 a72fcdb520e9aa5fa48a34d50841905b "pdflatex"
+  "main.toc" 1797079880.32233 780 a72fcdb520e9aa5fa48a34d50841905b "pdflatex"
   (generated)
   "main.aux"
   "main.log"
