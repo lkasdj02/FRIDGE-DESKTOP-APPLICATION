@@ -1,5 +1,6 @@
 # Latex compilation files
 
+.DS_Store
 main.aux
 main.fdb_latexmk
 main.fls
